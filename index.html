@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yours, simply. ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 30%, #ffe4f0, #ffd3e8);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* fancy animated background hearts */
+        .bg-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-hearts span {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.25;
+            animation: levitate 7s infinite ease-in-out;
+            color: #ff99bb;
+        }
+
+        @keyframes levitate {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.6); opacity: 0.1; }
+            70% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* main fancy card — short & elegant */
+        .valentine-card {
+            background: rgba(255, 245, 250, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 12px;  /* fancy asymmetric */
+            box-shadow: 0 30px 50px rgba(200, 100, 150, 0.25), 0 0 0 2px white inset, 0 0 0 4px #ffb8d2 inset;
+            max-width: 550px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 220, 240, 0.8);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #b23b5c, #d45e82);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.5px;
+            filter: drop-shadow(2px 2px 6px #ffc0cb);
+        }
+
+        .tiny-note {
+            font-size: 1.2rem;
+            color: #a53f60;
+            background: #ffe2edc0;
+            display: inline-block;
+            padding: 0.25rem 1.8rem;
+            border-radius: 60px;
+            margin-bottom: 1.8rem;
+            border: 1px solid white;
+            font-weight: 400;
+        }
+
+        /* ======= PHOTO FRAME (fancy + functional) ======= */
+        .photo-frame {
+            background: #ffc1d4;
+            padding: 10px 10px 18px 10px;
+            border-radius: 42px 42px 42px 42px;
+            box-shadow: 0 12px 0 #b35f7a, 0 20px 30px #ffb0c9;
+            width: 260px;
+            margin: 0.5rem auto 1.8rem auto;
+            border: 3px solid white;
+            transform: rotate(0.8deg);
+            transition: 0.2s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 14px 0 #b35f7a, 0 25px 35px #faaac0;
+        }
+
+        .image-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #ffeef4;
+            border-radius: 36px 36px 30px 30px;
+            border: 3px dashed #ff84af;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 3px white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #b84b70;
+            background: #ffe3f0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .placeholder-text span {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .photo-hint {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            background: #fff2f9dd;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            border: 2px dotted #ff94b6;
+        }
+        /* ======= end photo ====== */
+
+        .fancy-message {
+            font-size: 1.4rem;
+            background: #ffffffdd;
+            border-radius: 40px 40px 40px 8px;
+            padding: 1.5rem 1.2rem;
+            margin: 1.8rem 0 1.5rem;
+            border: 2px solid #ffb5cc;
+            box-shadow: 0 8px 0 #ffb0c3, 0 15px 20px #ffd0dd;
+            font-weight: 500;
+            color: #57293e;
+            line-height: 1.6;
+        }
+
+        .fancy-message i {
+            color: #d43f75;
+            font-style: normal;
+            animation: glimmer 2s infinite;
+        }
+
+        @keyframes glimmer {
+            0% { opacity: 0.9; text-shadow: 0 0 2px #ff9dbb; }
+            50% { opacity: 1; text-shadow: 0 0 12px #ff6090; }
+        }
+
+        .heart-btn {
+            background: #ff90b5;
+            border: none;
+            font-size: 2rem;
+            padding: 0.8rem 2.5rem;
+            border-radius: 100px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 7px 0 #b34d71, 0 8px 20px #ff99bb;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 2px solid white;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .heart-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #b34d71;
+        }
+
+        .secret {
+            background: #fff0f7;
+            font-size: 1.5rem;
+            border-radius: 32px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+            border: 3px dotted #ff7aa6;
+            opacity: 0;
+            transition: 0.4s;
+            transform: scale(0.8);
+            color: #922c52;
+            font-weight: 500;
+        }
+
+        .secret.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .tiny-footer {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            color: #a1375b;
+        }
+
+        /* hearts positions */
+        .bg-hearts span:nth-child(1) { left: 5%; animation-duration: 11s; }
+        .bg-hearts span:nth-child(2) { left: 25%; animation-duration: 15s; }
+        .bg-hearts span:nth-child(3) { left: 45%; animation-duration: 9s; }
+        .bg-hearts span:nth-child(4) { left: 70%; animation-duration: 13s; }
+        .bg-hearts span:nth-child(5) { left: 90%; animation-duration: 16s; }
+        .bg-hearts span:nth-child(6) { left: 15%; animation-duration: 20s; }
+    </style>
+</head>
+<body>
+    <!-- animated floating hearts background (fancy) -->
+    <div class="bg-hearts">
+        <span>💗</span><span>🌸</span><span>💖</span><span>🌙</span><span>🩷</span><span>✨</span>
+    </div>
+
+    <main class="valentine-card">
+        <h1>𝓁𝓎𝓈𝓂𝓂 𝓂𝒾 𝓁ℴ𝓋ℯ𝓁𝓎 𝓋𝒶𝓁ℯ𝓃𝓉𝒾𝓃𝒶 𝓈𝒽𝒾𝒻𝓊 𝓈𝒽𝒾𝒻𝓊 𝓂𝒶𝓂𝒶 𝓏𝒾𝓃𝓏𝒾𝓃 <3</h1>
+        <div class="tiny-note">💕 with much much loves and farts, always :3 💕</div>
+
+        <!-- PHOTO FRAME — you can add image by double-click or replace src -->
+        <div class="photo-frame">
+            <div class="image-box" id="photoBox">
+                <img src="https://drive.google.com/thumbnail?id=1EDkm5P7p8zyKVVJFYiTimJZ3tUzYdTum&sz=w100" alt="us" id="photoImg"
+                     style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div class="photo-hint">𝘵𝘩𝘦 𝘵𝘸𝘰 𝘤𝘶𝘵𝘪𝘦𝘴 𝘩𝘴𝘬𝘥𝘫𝘥𝘥𝘫𝘥</div>
+        </div>
+
+        <!-- sweet & short message -->
+        <div class="fancy-message">
+            <i>💚</i>𝑒𝑣𝑒𝑟𝑦𝑡ℎ𝑖𝑛𝑔'𝑠 𝑝𝑟𝑒𝑡𝑡𝑦 𝑖𝑓 𝑖𝑡'𝑠 𝑤𝑖𝑡ℎ 𝑦𝑜𝑢!<i>💚</i><br>
+            <span style="font-size:1.9rem;">🐱w🐱</span>
+        </div>
+
+        <!-- cute button with surprise -->
+        <button class="heart-btn" id="surpriseBtn">
+            <span>✨</span> tap me <span>✨</span>
+        </button>
+
+        <!-- hidden secret message (fancy reveal) -->
+        <div id="secretMsg" class="secret">
+            🌸 You're the one and only thought that never leaves my mind 🌸<br>  happy valentine's day, dear kyaung chee yote ka lay XD
+        </div>
+
+        <div class="tiny-footer">
+            <span>🍰</span> <span>💘</span> <span>🎀</span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            const photoImg = document.getElementById('photoImg');
+            const photoBox = document.getElementById('photoBox');
+            const btn = document.getElementById('surpriseBtn');
+            const secret = document.getElementById('secretMsg');
+
+            // 💥 surprise button toggles secret message
+            btn.addEventListener('click', () => {
+                secret.classList.toggle('show');
+                if (secret.classList.contains('show')) {
+                    btn.innerHTML = `<span>🥰</span>  love you!  <span>🥰</span>`;
+                    for (let i=0; i<4; i++) popHeart();
+                } else {
+                    btn.innerHTML = `<span>✨</span> tap me <span>✨</span>`;
+                }
+            });
+
+            // tiny floating hearts on click
+            function popHeart() {
+                const h = document.createElement('div');
+                h.className = 'bg-hearts';
+                h.style.position = 'fixed';
+                h.style.pointerEvents = 'none';
+                h.style.zIndex = '999';
+                h.style.left = Math.random() * 90 + '%';
+                h.style.top = Math.random() * 90 + '%';
+                h.style.fontSize = (2 + Math.random()*3) + 'rem';
+                h.style.opacity = '0.8';
+                h.style.animation = 'levitate 4s ease-out';
+                h.innerText = ['💖','🌸','🩷','💗','🐣','🍓'][Math.floor(Math.random()*6)];
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 4000);
+            }
+
+            // 📸 PHOTO UPLOAD: double‑click the image box (fancy & easy)
+            photoBox.addEventListener('dblclick', function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.style.display = 'none';
+                document.body.appendChild(input);
+
+                input.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file && file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            photoImg.src = ev.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                    document.body.removeChild(input);
+                });
+                input.click();
+            });
+
+            // also you can directly set an image URL if you want — just replace src in img tag
+            // for convenience, you can right-click and inspect to change, but double-click is easiest.
+        })();
+    </script>
+    <style>
+        /* small extra fancy */
+        .heart-btn {
+            font-family: inherit;
+        }
+        .secret.show {
+            animation: softReveal 0.5s;
+        }
+        @keyframes softReveal {
+            0% { filter: blur(5px); }
+        }
+        .image-box img {
+            transition: transform 0.3s;
+        }
+        .image-box img:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</body>
+</html>
